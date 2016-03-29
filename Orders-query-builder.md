@@ -1,5 +1,4 @@
-## The query builder
-You can get orders from the API from public API methods like _GetOrdersAsync()_ or _GetNewOrdersAsync()_:
+You can get orders from the API with public API methods like _GetOrdersAsync()_ or _GetNewOrdersAsync()_:
 
 ````c#
 var client = new EcwidLegacyClient();

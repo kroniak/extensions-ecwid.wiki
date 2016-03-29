@@ -1,10 +1,8 @@
-## Extensions for Ecwid - C# Ecwid client
-
 C# Ecwid client is a modern, asynchronous, fast, testable client for [Ecwid API](https://developers.ecwid.com/api-documentation)
 
 ````c#
 var client = new EcwidLegacyClient();
-var result = client.ConfigureShop(someid, some_orders_key, some_products_key)
+var result = await client.ConfigureShop(some_shop_id, some_orders_key, some_products_key)
                    .Orders
                    .Limit(10)
                    .FromDate(DateTime.Today)

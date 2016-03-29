@@ -4,8 +4,11 @@ You can get orders from the API with public API methods like _GetOrdersAsync()_ 
 var client = new EcwidLegacyClient();
 client.ConfigureShop(someid, "somekey", "somekey");
 
-// remember you control params yourself in this method, be ready for the http exceptions like 500.
-var result = await client.GetOrdersAsync(new { from_date = "21.01.2016", limit = 10}); 
+// remember you control params yourself in this method, 
+// be ready for the http exceptions like 500.
+var result = await client.GetOrdersAsync(
+    new { from_date = "21.01.2016", limit = 10}
+); 
 //...
 result = await client.GetNewOrdersAsync();
 ````  

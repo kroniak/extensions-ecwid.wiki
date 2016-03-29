@@ -1,3 +1,4 @@
+### Create
 Creating the client with a default config (apiUrl, timeouts and etc.)
 ````c#
 var client = new EcwidLegacyClient();

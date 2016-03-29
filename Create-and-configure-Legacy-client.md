@@ -1,10 +1,10 @@
-##  Create client
-Creating client with default config (apiUrl, timeouts and etc.)
+##  Create the client
+Creating the client with a default config (apiUrl, timeouts and etc.)
 ````c#
 var client = new EcwidLegacyClient();
 ````
-## Configure client
-Creating client with minimal configuration
+### Configure the client
+Creating the client with a minimal configuration
 ````c#
 var client = new EcwidLegacyClient()
 {
@@ -16,7 +16,7 @@ or with settings object
 var config = new EcwidLegacyOptions(){ ShopId = 123, ShopOrderAuthId = "test" };
 var client = new EcwidLegacyClient().Configure(config);
 ````
-or create default client and configure (or reconfigure) API setting for it.
+or create a default client and configure (or reconfigure) API settings for it.
 ````c#
 var client = new EcwidLegacyClient()
      .ConfigureShop(123, "your_orders_auth_key", "your_products_auth_key");
@@ -29,7 +29,7 @@ var client = new EcwidLegacyClient();
 foreach (var shop in shops)
 {
     //configure client, get query builder, set limit, set from date params and get
-    var result = client.ConfigureShop(shop.id, shop.order_key, null)
+    var result = await client.ConfigureShop(shop.id, shop.order_key, null)
                        .Orders
                        .Limit(10)
                        .FromDate(DateTime.Today)

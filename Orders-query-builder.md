@@ -1,16 +1,16 @@
-### Query builder
-
-You can get orders from API with public API methods like _GetOrdersAsync()_ or _GetNewOrdersAsync()_:
+## The query builder
+You can get orders from the API from public API methods like _GetOrdersAsync()_ or _GetNewOrdersAsync()_:
 
 ````c#
 var client = new EcwidLegacyClient();
 client.ConfigureShop(someid, "somekey", "somekey");
 
-var result = await client.GetOrdersAsync(new { from_date = "21.01.2016", limit = 10}); // you control params yourself in this method, be ready for the http exceptions like 500.
+// remember you control params yourself in this method, be ready for the http exceptions like 500.
+var result = await client.GetOrdersAsync(new { from_date = "21.01.2016", limit = 10}); 
 //...
 result = await client.GetNewOrdersAsync();
 ````  
-but there are a way to combine and build a query to API like:
+but there are the way to combine and build a query to API like:
 ````c#
 var client = new EcwidLegacyClient();
 var result = await client.ConfigureShop(someid, "somekey", "somekey")

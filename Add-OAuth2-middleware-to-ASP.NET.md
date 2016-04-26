@@ -16,7 +16,7 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerF
 }
 ```
 
-Next in your controller in **ExternalLoginCallback ** methods
+Next in your controller in **ExternalLoginCallback** methods
 
 ```c#
 [HttpGet]

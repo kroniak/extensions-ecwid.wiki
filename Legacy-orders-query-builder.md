@@ -1,8 +1,8 @@
-You can get orders from the API with public API methods like _GetOrdersAsync()_ or _GetNewOrdersAsync()_:
+You can get orders from the API with public API methods like _GetOrdersAsync()_ or built in methods like _GetNewOrdersAsync()_:
 
 ````c#
 var client = new EcwidLegacyClient();
-client.ConfigureShop(someid, "somekey", "somekey");
+client.Configure(someid, "somekey", "somekey");
 
 // remember you control params yourself in this method, 
 // be ready for the http exceptions like 500.
@@ -15,7 +15,7 @@ result = await client.GetNewOrdersAsync();
 but there are the way to combine and build a query to API like:
 ````c#
 var client = new EcwidLegacyClient();
-var result = await client.ConfigureShop(someid, "somekey", "somekey")
+var result = await client.Configure(someid, "somekey", "somekey")
                    .Orders
                    .FromDate(DateTime.Parse("21.01.2016"))
                    .Limit(10)
@@ -25,13 +25,13 @@ var result = await client.ConfigureShop(someid, "somekey", "somekey")
 or the more complex pattern:
 ````c#
 var result = await new EcwidLegacyClient()
-                .ConfigureShop(someid, "somekey", "somekey") //config the client
+                .Configure(someid, "somekey", "somekey") //config the client
                 .Orders // get an order query builder for the client
-                .Statuses("ACCEPTED", "NEW") //set statuses
-                .AddPaymentStatuses("PAID") //add some payment statuses
-                .AddPaymentStatuses("REFUNDED") //add more payment statuses
-                .AddFulfillmentStatuses("SHIPPED")
-                .AddFulfillmentStatuses("DELIVERED")
+                .Statuses("ACCEPTED", "NEW") //set both statuses
+                .PaymentStatuses("PAID") //add some payment statuses
+                .PaymentStatuses("REFUNDED") //add more payment statuses
+                .FulfillmentStatuses("SHIPPED")
+                .FulfillmentStatuses("DELIVERED")
                 .FromDate(DateTime.Today) // get orders from this date
                 .ToDate(DateTime.Now) // and to this date
                 .CustomerEmail("test@test.ts") // with email ==
@@ -43,3 +43,35 @@ var result = await new EcwidLegacyClient()
                 .Offset(10) // skip 10 orders
                 .GetAsync(); // get from API 
 ````
+or get and update orders
+```c#
+var client = new EcwidLegacyClient()
+                .Configure(someid, "somekey", "somekey"); //config the client
+
+//get today orders
+var orders = await client
+                .Orders // get an order query builder for the client
+                .FulfillmentStatuses("NEW")
+                .FromDate(DateTime.Today) // get orders from this date
+                .GetAsync(); // get from API 
+
+IList<int> ids = new List<int>(); 
+
+foreach (var order in orders)
+{
+   //some checks and get some ids List<int>
+    if (order.TotalCost >100.00) ids.Add(order.Number);
+}
+
+// mark this orders example @PAID@ and do something with result 
+foreach (var id in ids)
+{
+   var updatedOrders = await client.Orders.Order(id).UpdateAsync("PAID", null, null);
+}
+
+//or simple set new status for shipped orders
+var deliveredOrders = await client
+                .Orders // get an order query builder for the client
+                .FulfillmentStatuses("SHEPPED")
+                .UpdateAsync(null,"DELIVERED",null);
+``` 

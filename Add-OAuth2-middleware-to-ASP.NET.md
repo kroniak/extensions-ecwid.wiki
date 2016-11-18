@@ -2,7 +2,7 @@
 `PM> Install-Package Ecwid.OAuth -Pre` - a pipeline OAuth2 wrapper for ASP.NET Core (aka ASP.NET 5)
 
 ### Using
-Add OAuth2 Ecwid middleware to ASP.NET Core RC1 in **Startup** class: 
+Add OAuth2 Ecwid middleware to ASP.NET Core in **Startup** class: 
 
 ```c#
 // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
